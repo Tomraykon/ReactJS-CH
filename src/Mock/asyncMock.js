@@ -37,6 +37,16 @@ const products = [
     img: "/ProductImages/GrandTheftAutoVCover.png",
     stock: 3,
     description: "Grand Theft Auto V follows the lives of three criminals: Michael, Franklin, and Trevor, as they navigate the criminal underworld of Los Santos. Their stories intertwine through a series of heists, dangerous encounters, and unexpected events that challenge their loyalties and ambitions."
+  },
+
+    {
+    id: 5,
+    name: "Playstation 2",
+    price: 34.99,
+    category: "consoles",
+    img: "/ProductImages/GrandTheftAutoVCover.png",
+    stock: 3,
+    description: "Grand Theft Auto V follows the lives of three criminals: Michael, Franklin, and Trevor, as they navigate the criminal underworld of Los Santos. Their stories intertwine through a series of heists, dangerous encounters, and unexpected events that challenge their loyalties and ambitions."
   }
 ];
 
@@ -44,7 +54,7 @@ export const getProducts = () => {
   return new Promise((resolve) => {
     setTimeout(() => {
       resolve(products);
-    }, 1000);
+    }, 500);
   });
 };
 
@@ -60,6 +70,6 @@ export const getProductById = (productId) => {
       } else {
         reject(new Error("Product not found"));
       }
-    }, 1000);
+    }, 500);
   });
 };

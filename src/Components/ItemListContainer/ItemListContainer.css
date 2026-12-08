@@ -1,14 +1,40 @@
+/* Shared Styles */
 .item-list-container {
-  width: 100%;
   max-width: 1800px;
   margin: 0 auto;
-  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
   box-sizing: border-box;
 }
 
 .item-list-title {
-  margin: 0 0 32px;
+  margin: 5px 0 32px;
   font-size: 30px;
   font-weight: 700;
   color: var(--white-color);
+}
+
+/* Home Page */
+.home-page {
+  padding: 40px 0;
+}
+
+/* Category Page */
+.category-page {
+  max-width: 1800px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 140px 0 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.loading-message {
+  color: var(--white-color);
+  font-size: 30px;
+  font-weight: 700;
+  text-align: center;
+  margin: 0;
 }

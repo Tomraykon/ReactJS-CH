@@ -1,7 +1,5 @@
-
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-
-import Navbar from "./Components/Navbar/Navbar";
+import MainLayout from "./Layout/MainLayout";
 import Hero from "./Components/Hero/Hero";
 import ItemListContainer from "./Components/ItemListContainer/ItemListContainer";
 import ItemDetailContainer from "./Components/ItemDetailContainer/ItemDetailContainer";
@@ -9,30 +7,22 @@ import ItemDetailContainer from "./Components/ItemDetailContainer/ItemDetailCont
 function App() {
   return (
     <BrowserRouter>
-      <div className="App">
+      <Routes>
 
-        <Navbar />
+        <Route element={<MainLayout />}>
 
-        <main>
-          <Routes>
-            <Route
-              path="/"
-              element={
-                <>
-                  <Hero />
-                  <ItemListContainer />
-                </>
-              }
-            />
+          {/* Home */}
+          <Route path="/" element={<><Hero /><ItemListContainer/> </>} />
 
-            <Route
-              path="/item/:productId"
-              element={<ItemDetailContainer />}
-            />
-          </Routes>
-        </main>
+          {/* Categories */}
+          <Route path="/category/:id" element={<ItemListContainer />} />
 
-      </div>
+          {/* Product Detail */}
+          <Route path="/item/:productId" element={<ItemDetailContainer />} />
+
+        </Route>
+
+      </Routes>
     </BrowserRouter>
   );
 }

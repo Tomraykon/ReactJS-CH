@@ -7,6 +7,7 @@ import "./ItemDetailContainer.css";
 function ItemDetailContainer() {
 
     const { productId } = useParams();
+
     const [product, setProduct] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -14,6 +15,7 @@ function ItemDetailContainer() {
     useEffect(() => {
         setLoading(true);
         setError(null);
+        setProduct(null);
 
         getProductById(productId)
             .then((response) => {
@@ -29,11 +31,19 @@ function ItemDetailContainer() {
     }, [productId]);
 
     if (loading) {
-        return <p className="ItemDetailContainer-Message">Loading product...</p>;
+        return (
+            <p className="ItemDetailContainer-Message">
+                Loading product...
+            </p>
+        );
     }
 
     if (error) {
-        return <p className="ItemDetailContainer-Message">{error}</p>;
+        return (
+            <p className="ItemDetailContainer-Message">
+                {error}
+            </p>
+        );
     }
 
     return (
