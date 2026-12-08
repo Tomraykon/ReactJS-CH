@@ -22,6 +22,7 @@ The following components and features have been implemented:
 ## Current Work
 
 I am currently working on **Coderhouse Pre-Delivery 5**.
+Additionally, I am working on adding products to the different categories and developing a footer for the website.
 
 ## Technologies Used
 
