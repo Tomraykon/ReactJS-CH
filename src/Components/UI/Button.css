@@ -93,3 +93,50 @@
 .btn-logo:hover {
     background: none;
 }
+
+/* Cart Buttons */
+
+.btn-cart-continue {
+    background-color: var(--primary-color);
+    font-weight: 700;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-cart-continue:hover {
+    background-color: var(--white-color);
+}
+
+.btn-cart-remove {
+    background: none;
+    color: var(--gray-color);
+    text-decoration: underline;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 0;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.btn-cart-remove:hover {
+    background: none;
+    color: var(--primary-color);
+}
+
+.btn-cart-secondary {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: var(--white-color);
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-cart-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.22);
+}
+
+.btn-cart-secondary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

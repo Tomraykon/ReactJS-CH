@@ -1,0 +1,133 @@
+.ShoppingCart {
+    width: 90%;
+    max-width: 1800px;
+    margin: 0 auto;
+    padding: 140px 0 60px;
+    color: var(--white-color);
+}
+
+/* Empty Cart */
+
+.ShoppingCart-Empty {
+    min-height: 60vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.ShoppingCart-Empty p {
+    color: var(--gray-color);
+    margin: 15px 0 25px;
+}
+
+/* Cart Layout */
+
+.ShoppingCart-Layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 50px;
+    align-items: start;
+}
+
+.ShoppingCart-Title {
+    font-size: 42px;
+    margin-bottom: 35px;
+}
+
+/* Products */
+
+.ShoppingCart-Items {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.ShoppingCart-Item {
+    display: grid;
+    grid-template-columns: 160px 1fr auto;
+    align-items: start;
+    gap: 25px;
+    padding: 25px;
+    background: var(--black-color);
+}
+
+.ShoppingCart-Item-Image {
+    width: 180px;
+    height: 180px;
+    overflow: hidden;
+    border-radius: .25rem;
+    background: var(--white-color);
+}
+
+.ShoppingCart-Item-Image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ShoppingCart-Item-Info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.ShoppingCart-Item-Info h3 {
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.ShoppingCart-Item-Info p {
+    color: var(--gray-color);
+}
+
+.ShoppingCart-Item-Subtotal {
+    font-size: 22px;
+    font-weight: 600;
+}
+
+/* Order Summary */
+
+.ShoppingCart-Summary {
+    padding: 30px;
+    margin-top: 85px;
+    background: var(--black-color);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    box-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+}
+
+.ShoppingCart-Summary h2 {
+    font-size: 28px;
+    font-weight: 600;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--gray-color);
+}
+
+.ShoppingCart-Summary-Row,
+.ShoppingCart-Summary-Total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 18px;
+    gap: 15px;
+}
+
+.ShoppingCart-Summary-Row {
+    color: var(--gray-color);
+}
+
+.ShoppingCart-Summary-Total {
+    padding: 20px 0;
+    border-top: 1px solid var(--gray-color);
+    border-bottom: 1px solid var(--gray-color);
+    font-weight: 600;
+}
+
+.ShoppingCart-Summary-Buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}

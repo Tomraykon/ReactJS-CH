@@ -1,9 +1,17 @@
+import { useContext } from "react";
+import { CartContext } from "../../context/CartContext";
 import ItemCount from "../ItemCount/ItemCount";
 import "./ItemDetail.css";
 
 function ItemDetail({ product }) {
+  const { cart, addItem } = useContext(CartContext);
+
+  const cartItem = cart.find((item) => item.id === product.id);
+
+  const availableStock = product.stock - (cartItem?.quantity || 0);
+
   const handleAdd = (quantity) => {
-    console.log(`Added ${quantity} units of ${product.name}`);
+    addItem(product, quantity);
   };
 
   return (
@@ -25,7 +33,6 @@ function ItemDetail({ product }) {
           ${product.price}
         </p>
 
-
         <p className="ItemDetail-Description">
           {product.description}
         </p>
@@ -33,8 +40,8 @@ function ItemDetail({ product }) {
         <div className="ItemDetail-Stock">
           <span>Availability:</span>
           <span>
-            {product.stock > 0
-              ? `${product.stock} Units Available`
+            {availableStock > 0
+              ? `${availableStock} Units Available`
               : "Out of stock"}
           </span>
         </div>
@@ -43,9 +50,8 @@ function ItemDetail({ product }) {
           <p>Platform: PlayStation</p>
         </div>
 
-
         <ItemCount
-          stock={product.stock}
+          stock={availableStock}
           onAdd={handleAdd}
         />
       </div>

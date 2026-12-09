@@ -18,11 +18,14 @@ The following components and features have been implemented:
 - **ItemDetailContainer:** Container responsible for retrieving individual product data using its ID.
 - **ItemDetail:** Displays the complete information of a selected product.
 - **ItemCount:** Quantity selector with stock validation and an Add to Cart button.
+- **CartContext:** Context responsible for managing the shopping cart and its operations.
+- **Cart:** Shopping cart page displaying added products, quantities, subtotals, and order summary.
 
 ## Current Work
 
-I am currently working on **Coderhouse Pre-Delivery 5**.
-Additionally, I am working on adding products to the different categories and developing a footer for the website.
+I am currently working on **Coderhouse Pre-Delivery 6**, the final pre-delivery before the final project submission.
+
+Additionally, I am continuing to add products to the different categories and developing a footer for the website.
 
 ## Technologies Used
 
