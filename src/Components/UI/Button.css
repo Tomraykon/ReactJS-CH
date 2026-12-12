@@ -19,6 +19,7 @@
     background-color: rgba(0, 0, 0, 0);
     border-radius: 24px;
     transition: background-color 0.3s ease;
+    cursor: pointer;
     color: var(--white-color);
 }
 
@@ -125,7 +126,7 @@
 }
 
 .btn-cart-secondary {
-    background-color: rgba(255, 255, 255, 0.12);
+    background-color: rgba(255, 255, 255, 0.15);
     color: var(--white-color);
     font-weight: 700;
     cursor: pointer;
@@ -133,10 +134,67 @@
 }
 
 .btn-cart-secondary:hover {
-    background-color: rgba(255, 255, 255, 0.22);
+    background-color: rgba(255, 255, 255, 0.15);
 }
 
 .btn-cart-secondary:disabled {
     opacity: 0.5;
     cursor: not-allowed;
+}
+
+.btn-dropdown {
+    width: 100%;
+    padding: 12px 15px;
+    background: transparent;
+    border: none;
+    color: var(--white-color);
+    text-align: left;
+    margin-top: 7px;
+    font-size: 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.btn-dropdown:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.btn-login {
+    padding: 15px;
+    border: none;
+    border-radius: 24px;
+    background: var(--primary-color);
+    color: var(--black-color);
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.btn-login:hover {
+    background: var(--white-color);
+}
+
+.btn-login:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-place-order {
+    padding: 15px;
+    border: none;
+    border-radius: 24px;
+    background: var(--primary-color);
+    color: var(--black-color);
+    font-size: 18px;
+    font-weight: 600;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.btn-place-order:hover {
+    background: var(--white-color);
 }

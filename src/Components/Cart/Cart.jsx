@@ -79,6 +79,7 @@ function Cart() {
                         <Button
                             text="PROCEED TO CHECKOUT"
                             variant="cart-continue"
+                            href="/checkout"
                         />
 
                     </div>

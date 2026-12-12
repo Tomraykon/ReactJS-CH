@@ -1,0 +1,56 @@
+
+.Register {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 140px 20px 60px;
+    color: white;
+}
+
+.Register-Container {
+    width: 100%;
+    max-width: 420px;
+}
+
+.Register-Title {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 35px;
+}
+
+.Register-Form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.Register-Form input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 24px;
+    background: var(--black-color);
+    color: var(--white-color);
+    font-size: 16px;
+}
+
+.Register-Error {
+    color: #ff5555;
+    font-size: 14px;
+}
+
+.Register-Login {
+    margin-top: 25px;
+    text-align: center;
+    color: #aaa;
+}
+
+.Register-Login a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.Register-Login a:hover {
+    text-decoration: underline;
+}

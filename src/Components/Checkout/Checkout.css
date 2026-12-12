@@ -1,0 +1,132 @@
+
+.Checkout {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 140px 0 60px;
+    color: var(--white-color);
+}
+
+.Checkout h1 {
+    font-size: 32px;
+    margin-bottom: 35px;
+}
+
+.Checkout h2 {
+    font-size: 22px;
+    margin-bottom: 25px;
+}
+
+.Checkout-Layout {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 50px;
+    align-items: start;
+}
+
+.Checkout-Form-Container,
+.Checkout-Summary {
+    padding: 30px;
+    background: var(--black-color);
+    border: 1px solid #292929;
+    border-radius: 8px;
+}
+
+.Checkout-Form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.Checkout-Field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.Checkout-Field label {
+    font-size: 14px;
+    color: #ccc;
+}
+
+.Checkout-Field input {
+    width: 100%;
+    padding: 13px 15px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid #444;
+    border-radius: 24px;
+    color: var(--white-color);
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.Checkout-Field input:focus {
+    border-color: var(--primary-color);
+}
+
+.Checkout-Success {
+    color: #4ade80;
+    font-size: 14px;
+}
+
+.Checkout-Item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #333;
+}
+
+.Checkout-Item p {
+    margin: 0;
+}
+
+.Checkout-Item span {
+    display: block;
+    margin-top: 6px;
+    color: #aaa;
+    font-size: 13px;
+}
+
+.Checkout-Total {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid #444;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+
+.Checkout-Submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.Checkout-Error {
+    color: var(--error-color);
+    font-size: 14px;
+}
+
+.Checkout-Confirmation {
+    padding: 50px 30px;
+    text-align: center;
+    background: var(--black-color);
+
+}
+
+.Checkout-Confirmation h1 {
+    color: var(--success-color);
+}
+
+.Checkout-Confirmation p {
+    margin: 15px 0;
+}
+
+.Checkout-Confirmation strong {
+    color: var(--primary-color);
+    word-break: break-all;
+}

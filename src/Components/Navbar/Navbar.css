@@ -68,3 +68,48 @@
     gap: 24px;
     min-width: 0;
 }
+
+/* Navbar User Menu */
+
+.navbar-user-menu {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.navbar-dropdown {
+    position: absolute;
+    top: calc(100% + 30px);
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    min-width: 160px;
+    padding: 8px;
+    background-color: rgba(0, 0, 0, 0.70);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+    animation: dropdownFade 0.3s ease;
+}
+
+.navbar-dropdown-email {
+    padding: 12px;
+    overflow: hidden;
+    color: #999;
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    border-bottom: 1px solid #333;
+}
+
+@keyframes dropdownFade {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

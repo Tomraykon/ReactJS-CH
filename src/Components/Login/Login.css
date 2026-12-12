@@ -1,0 +1,56 @@
+
+.Login {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 140px 20px 60px;
+    color: var(--white-color);
+}
+
+.Login-Container {
+    width: 100%;
+    max-width: 420px;
+}
+
+.Login-Title {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 35px;
+}
+
+.Login-Form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.Login-Form input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 24px;
+    background: var(--black-color);
+    color: var(--white-color);
+    font-size: 16px;
+}
+
+.Login-Error {
+    color: var(--error-color);
+    font-size: 14px;
+}
+
+.Login-Register {
+    margin-top: 25px;
+    text-align: center;
+    color: var(--gray-color);
+}
+
+.Login-Register a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.Login-Register a:hover {
+    text-decoration: underline;
+}

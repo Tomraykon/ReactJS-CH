@@ -1,11 +1,12 @@
+
 import { useParams } from "react-router-dom";
 import { useState, useEffect } from "react";
-import { getProductById } from "../../Mock/asyncMock";
+
+import { getProductById } from "../../firebase/productService";
 import ItemDetail from "../ItemDetail/ItemDetail";
 import "./ItemDetailContainer.css";
 
 function ItemDetailContainer() {
-
     const { productId } = useParams();
 
     const [product, setProduct] = useState(null);
@@ -13,21 +14,23 @@ function ItemDetailContainer() {
     const [error, setError] = useState(null);
 
     useEffect(() => {
-        setLoading(true);
-        setError(null);
-        setProduct(null);
+        const fetchProduct = async () => {
+            setLoading(true);
+            setError(null);
+            setProduct(null);
 
-        getProductById(productId)
-            .then((response) => {
+            try {
+                const response = await getProductById(productId);
                 setProduct(response);
-            })
-            .catch((error) => {
+            } catch (error) {
+                console.error("Error loading product:", error);
                 setError(error.message);
-            })
-            .finally(() => {
+            } finally {
                 setLoading(false);
-            });
+            }
+        };
 
+        fetchProduct();
     }, [productId]);
 
     if (loading) {

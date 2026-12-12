@@ -1,7 +1,8 @@
+
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 
-import { getProducts } from "../../Mock/asyncMock";
+import { getProducts } from "../../firebase/productService";
 import ItemList from "../ItemList/ItemList";
 import "./ItemListContainer.css";
 
@@ -15,40 +16,50 @@ const categories = {
 function ItemListContainer() {
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+
     const { id } = useParams();
 
     const validCategory = !id || categories[id];
 
     useEffect(() => {
-        setLoading(true);
+        const fetchProducts = async () => {
+            setLoading(true);
+            setError(null);
 
-        if (!validCategory) {
-            setProducts([]);
-            setLoading(false);
-            return;
-        }
-
-        getProducts().then((data) => {
-            if (id) {
-                // Category Page
-                const filteredProducts = data.filter(
-                    (product) => product.category === id
-                );
-
-                setProducts(filteredProducts);
-
-            } else {
-                // Home Page - Featured Games
-                const featuredGames = data
-                    .filter((product) => product.category === "games")
-                    .slice(-4);
-
-                setProducts(featuredGames);
+            if (!validCategory) {
+                setProducts([]);
+                setLoading(false);
+                return;
             }
 
-            setLoading(false);
-        });
+            try {
+                let data;
 
+                if (id) {
+                    // Category Page - Filter products from Firestore
+                    data = await getProducts(id);
+                    setProducts(data);
+                } else {
+                    // Home Page - Featured Games
+                    data = await getProducts();
+
+                    const featuredGames = data
+                        .filter((product) => product.category === "games")
+                        .slice(-4);
+
+                    setProducts(featuredGames);
+                }
+            } catch (error) {
+                console.error("Error loading products:", error);
+                setError("Unable to load products. Please try again.");
+                setProducts([]);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchProducts();
     }, [id, validCategory]);
 
     if (!validCategory) {
@@ -66,6 +77,15 @@ function ItemListContainer() {
                 <h2 className="item-list-title loading-message">
                     Loading products...
                 </h2>
+            </section>
+        );
+    }
+
+    if (error) {
+        return (
+            <section className={`item-list-container ${id ? "category-page" : "home-page"}`}>
+                <h2 className="item-list-title">Something went wrong</h2>
+                <p>{error}</p>
             </section>
         );
     }
